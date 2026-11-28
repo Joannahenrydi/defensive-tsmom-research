@@ -1,0 +1,42 @@
+{
+  "protocol_sha256": "61793e2881edc1b0172a3ce75f4be0e7d54035a30c41d6c6f57ef9984ee13c1f",
+  "source_sha256": "82347fef112a5f04dc2b5accf947f362eefe1a0a89f1c59bf143a369ab63e32e",
+  "horizons": [
+    63,
+    126,
+    252
+  ],
+  "class_risk_budgets": {
+    "equity": 0.25,
+    "rates": 0.25,
+    "commodity": 0.2,
+    "credit": 0.1,
+    "fx": 0.2
+  },
+  "target_volatility": 0.08,
+  "maximum_overlay": 1.5,
+  "portfolio_config": {
+    "rebalance_every": 10,
+    "covariance_window": 126,
+    "covariance_shrinkage": 0.5,
+    "max_gross": 1.0,
+    "max_name": 0.1,
+    "max_turnover": 0.25,
+    "max_participation": 0.001,
+    "annual_volatility_cap": 0.08,
+    "net_cap": 0.6,
+    "nav": 100000.0,
+    "tolerance": 1e-07,
+    "max_iterations": 500
+  },
+  "costs": {
+    "commission_bps": 0,
+    "half_spread_bps": 1,
+    "slippage_bps": 1,
+    "impact_coefficient": 0.1,
+    "borrow_annual": 0.01,
+    "calendar_days": 7,
+    "multiplier": 1.0
+  },
+  "test_2021_2024_loaded": false
+}

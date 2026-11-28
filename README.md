@@ -1,5 +1,19 @@
 # Defensive Time-Series Momentum Research
 
+## v33 multi-sleeve update
+
+The new [v33 architecture study](reports/cross_asset_v33/REPORT.md) decomposes 3/6/12-month trend
+into independently calibrated, equally weighted alpha sleeves before portfolio construction.
+On reused 2017–2020 development data, the T1 ablation improved net Sharpe from **0.927 to 1.076**,
+net CAGR from **3.60% to 5.31%**, and maximum drawdown from **-9.53% to -7.33%**. At 2× transaction
+cost, Sharpe remained **1.073**. The prespecified asset-class risk budget and cash/volatility overlay
+did not improve on T1.
+
+The 2021–2024 period was not loaded. v33 remains research-only and requires future prospective
+validation. See the [protocol](docs/MULTI_ASSET_PROTOCOL_V33.md),
+[evaluator](scripts/evaluate_tsmom_v33.py), and
+[machine-readable decision](reports/cross_asset_v33/decision.json).
+
 A frozen, cost-aware study of absolute time-series momentum across 45 liquid cross-asset ETFs.
 The project asks whether a simple defensive trend rule can retain positive performance across a
 training sample and a reused development audit without parameter search or access to the locked

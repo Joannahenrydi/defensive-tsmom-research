@@ -1,0 +1,8 @@
+{
+  "status": "V33_RESEARCH_COMPLETE_PROSPECTIVE_VALIDATION_REQUIRED",
+  "locked_2021_2024_loaded": false,
+  "orders_allowed": false,
+  "best_development_sharpe_experiment": "T1_independent_horizons",
+  "best_development_sharpe": 1.0759712370125922,
+  "parameters_are_experiment_starts_not_optimized": true
+}
