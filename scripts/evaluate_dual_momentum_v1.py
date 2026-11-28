@@ -97,7 +97,13 @@ def static_benchmarks(close: pd.DataFrame) -> dict[str, pd.DataFrame]:
     return runs
 
 
-def write_report(output: Path, comparison: pd.DataFrame, decision: dict) -> None:
+def write_report(
+    output: Path,
+    comparison: pd.DataFrame,
+    rolling_summary: pd.DataFrame,
+    factor_table: pd.DataFrame,
+    decision: dict,
+) -> None:
     display = comparison.loc[:, [
         "strategy", "period", "cagr", "excess_cagr", "sharpe", "sortino",
         "max_drawdown", "annual_turnover",
@@ -106,6 +112,23 @@ def write_report(output: Path, comparison: pd.DataFrame, decision: dict) -> None
         display[column] = display[column].map(lambda value: f"{value:.2%}")
     for column in ("sharpe", "sortino", "annual_turnover"):
         display[column] = display[column].map(lambda value: f"{value:.3f}")
+    rolling_display = rolling_summary.loc[
+        rolling_summary.period.eq("reused_development"),
+        ["strategy", "observations", "positive_rate", "median", "worst"],
+    ].copy()
+    for column in ("positive_rate", "median", "worst"):
+        rolling_display[column] = rolling_display[column].map(lambda value: f"{value:.2%}")
+    factor_display = factor_table.loc[
+        factor_table.period.eq("reused_development"),
+        ["strategy", "annualized_alpha", "beta_spy", "beta_tlt", "beta_dbc", "beta_gld",
+         "r_squared"],
+    ].copy()
+    factor_display["annualized_alpha"] = factor_display["annualized_alpha"].map(
+        lambda value: f"{value:.2%}"
+    )
+    for column in ("beta_spy", "beta_tlt", "beta_dbc", "beta_gld", "r_squared"):
+        factor_display[column] = factor_display[column].map(lambda value: f"{value:.3f}")
+    development = comparison.loc[comparison.period.eq("reused_development")].set_index("strategy")
     report = f"""# Cross-Asset Dual Momentum v1 Report
 
 ## Decision
@@ -126,6 +149,31 @@ backtest includes holding drift, adjusted distributions and one-way costs of 5, 
 ## Matched historical results
 
 {display.to_markdown(index=False)}
+
+## Rolling 36-month diagnostics
+
+{rolling_display.to_markdown(index=False)}
+
+## Descriptive factor exposures
+
+The regression uses net strategy return in excess of BIL against SPY, TLT, DBC and GLD returns in
+excess of BIL. It is descriptive and does not establish causal alpha.
+
+{factor_display.to_markdown(index=False)}
+
+## Interpretation
+
+The 5 bp candidate passed its frozen historical gate, but it did **not** dominate the simple
+benchmarks. In reused development its CAGR/Sharpe were
+{development.loc['dual_momentum_5bps', 'cagr']:.2%}/{development.loc['dual_momentum_5bps', 'sharpe']:.3f},
+versus {development.loc['SPY_IEF_60_40', 'cagr']:.2%}/{development.loc['SPY_IEF_60_40', 'sharpe']:.3f}
+for 60/40 and
+{development.loc['equal_weight_buy_hold', 'cagr']:.2%}/{development.loc['equal_weight_buy_hold', 'sharpe']:.3f}
+for equal-weight buy-and-hold. Its drawdown was lower than those two benchmarks, but far larger
+than frozen TSMOM v33 T1. The candidate's reused-development factor-regression alpha was
+{factor_table.loc[(factor_table.strategy.eq('dual_momentum_5bps')) & factor_table.period.eq('reused_development'), 'annualized_alpha'].iloc[0]:.2%}.
+The evidence therefore supports retaining it as a simple directional allocation candidate, not
+claiming a distinct market-neutral or factor-independent alpha.
 
 ## Frozen gate
 
@@ -198,6 +246,18 @@ def main(source: Path, output: Path, tsmom_benchmark: Path) -> None:
     rolling_table.to_csv(output / "rolling_36m_returns.csv", index=False)
     factor_table.to_csv(output / "factor_exposures.csv", index=False)
     yearly_table.to_csv(output / "yearly_returns.csv", index=False)
+    rolling_summary = (
+        rolling_table.groupby(["strategy", "period"]).rolling_36m_return
+        .agg(
+            observations="count",
+            positive_rate=lambda values: values.gt(0).mean(),
+            median="median",
+            worst="min",
+            best="max",
+        )
+        .reset_index()
+    )
+    rolling_summary.to_csv(output / "rolling_36m_summary.csv", index=False)
 
     def select(strategy: str, period: str) -> pd.Series:
         return comparison.loc[
@@ -253,7 +313,7 @@ def main(source: Path, output: Path, tsmom_benchmark: Path) -> None:
         "orders_allowed": False,
     }
     (output / "run_manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
-    write_report(output, comparison, decision)
+    write_report(output, comparison, rolling_summary, factor_table, decision)
 
 
 if __name__ == "__main__":

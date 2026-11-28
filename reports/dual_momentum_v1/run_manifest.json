@@ -1,0 +1,43 @@
+{
+  "protocol_sha256": "a0ba2a2966c49079f0e6fba0e76e29ab7e2709faf5a0a4a7c7a18e4f3833d1bf",
+  "source_sha256": "82347fef112a5f04dc2b5accf947f362eefe1a0a89f1c59bf143a369ab63e32e",
+  "tsmom_v33_t1_sha256": "81ba64d7531661a4770c426b67e07fc4010124dced740e58f3ec5960c7e1e2ed",
+  "config": {
+    "horizons": [
+      63,
+      126,
+      252
+    ],
+    "top_k": 3,
+    "defensive_symbol": "BIL",
+    "one_way_cost_bps": 5.0
+  },
+  "universe": [
+    "SPY",
+    "QQQ",
+    "EFA",
+    "EEM",
+    "GLD",
+    "DBC",
+    "IEF",
+    "TLT",
+    "VNQ",
+    "BIL"
+  ],
+  "matched_windows": {
+    "historical_train": [
+      "2008-01-02",
+      "2016-12-30"
+    ],
+    "reused_development": [
+      "2017-01-03",
+      "2020-12-31"
+    ]
+  },
+  "cost_stresses_bps_one_way": [
+    5,
+    10,
+    20
+  ],
+  "orders_allowed": false
+}

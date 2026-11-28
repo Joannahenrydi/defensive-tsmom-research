@@ -164,3 +164,23 @@ changed only the prespecified defensive construction.
 </details>
 
 Historical backtests are research evidence, not a guarantee of future performance.
+
+## Dual Momentum v1 branch experiment
+
+The independent `codex/dual-momentum-v1` branch freezes one long-only cross-asset allocation rule:
+equal-weight 63/126/252-session momentum relative to BIL, up to three positive assets at one-third
+NAV each, and BIL for unused thirds. It uses monthly decisions, next-session-close execution,
+holding drift and 5/10/20 bp one-way cost assumptions.
+
+The frozen historical gate passed. At 5 bps, reused-development CAGR was **10.26%**, Sharpe was
+**0.820** and maximum drawdown was **-17.28%**. At 20 bps, CAGR remained **9.31%**. This candidate
+did not dominate 60/40 or equal-weight buy-and-hold on reused-development CAGR or Sharpe, and its
+descriptive factor-regression alpha was negative. The result is therefore retained only as a
+directional allocation candidate pending future prospective evidence; `orders_allowed=false`.
+
+- [Frozen protocol](docs/DUAL_MOMENTUM_V1_PROTOCOL.md)
+- [Full report](reports/dual_momentum_v1/REPORT.md)
+- [Machine-readable decision](reports/dual_momentum_v1/decision.json)
+- [Matched comparison](reports/dual_momentum_v1/comparison.csv)
+- [Rolling 36-month diagnostics](reports/dual_momentum_v1/rolling_36m_summary.csv)
+- [Factor exposures](reports/dual_momentum_v1/factor_exposures.csv)

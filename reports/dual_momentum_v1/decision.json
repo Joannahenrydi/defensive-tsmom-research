@@ -1,0 +1,16 @@
+{
+  "status": "HISTORICAL_CANDIDATE_PENDING_PROSPECTIVE",
+  "gates": {
+    "train_positive_cagr_and_sharpe": true,
+    "development_sharpe_above_0_50": true,
+    "development_cagr_exceeds_bil": true,
+    "development_drawdown_at_least_minus_20pct": true,
+    "development_20bps_cagr_positive": true,
+    "development_rolling_36m_positive_rate_at_least_60pct": true,
+    "accounting_constraints": true
+  },
+  "orders_allowed": false,
+  "independent_oos_claim": false,
+  "historical_periods_are_development_evidence": true,
+  "freeze_ref": "dual-momentum-v1-protocol-freeze"
+}
