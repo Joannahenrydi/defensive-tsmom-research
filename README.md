@@ -14,6 +14,10 @@ validation. See the [protocol](docs/MULTI_ASSET_PROTOCOL_V33.md),
 [evaluator](scripts/evaluate_tsmom_v33.py), and
 [machine-readable decision](reports/cross_asset_v33/decision.json).
 
+T1 is now frozen without the failed T2/T3 overlays. See the
+[prospective freeze](docs/V33_T1_PROSPECTIVE_FREEZE.md) and
+[freeze manifest](reports/cross_asset_v33/T1_FREEZE.json).
+
 A frozen, cost-aware study of absolute time-series momentum across 45 liquid cross-asset ETFs.
 The project asks whether a simple defensive trend rule can retain positive performance across a
 training sample and a reused development audit without parameter search or access to the locked

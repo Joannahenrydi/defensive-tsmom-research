@@ -1,0 +1,16 @@
+{
+  "status": "T1_FROZEN_PENDING_PROSPECTIVE_EVIDENCE",
+  "candidate": "T1_independent_horizons",
+  "horizons": [63, 126, 252],
+  "horizon_weights": [0.3333333333333333, 0.3333333333333333, 0.3333333333333333],
+  "skip_sessions": 21,
+  "volatility_window": 60,
+  "moving_average_window": 200,
+  "dead_zone": 0.25,
+  "source_sha256": "82347fef112a5f04dc2b5accf947f362eefe1a0a89f1c59bf143a369ab63e32e",
+  "evaluator_sha256": "a89e4823e57c8f85ed7b832f2b9ad4f58ddeebaa9d7ad0d25b09702fb29c418c",
+  "protocol_sha256": "61793e2881edc1b0172a3ce75f4be0e7d54035a30c41d6c6f57ef9984ee13c1f",
+  "evaluation_sha256": "3fe787c588bc52445108b4f5aa9c0eaf2ee61744bc4fc0e81cfe36502abfb9d2",
+  "contaminated_2021_2024_not_new_oos": true,
+  "orders_allowed": false
+}
